@@ -1,0 +1,150 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="h-full" x-data="{ mobileNav:false }">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{% block title %}Cultural Lens{% endblock %}</title>
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+{% block extra_head %}{% endblock %}
+<script>
+// Theme: respect system, then persist user choice (no red/green used anywhere)
+(function() {
+const persisted = localStorage.getItem('theme');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+if (persisted === 'dark' || (!persisted && systemDark)) {
+document.documentElement.classList.add('dark');
+} else {
+document.documentElement.classList.remove('dark');
+}
+})();
+</script>
+</head>
+<body class="h-full overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+<!-- Skip link -->
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:shadow dark:focus:bg-slate-800">Skip to content</a>
+
+
+<!-- Global shell -->
+<div class="min-h-screen flex flex-col">
+<!-- Top bar -->
+<header class="border-b border-slate-200/70 bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-900/70">
+<div class="w-full px-4 sm:px-6 lg:px-8">
+<div class="flex h-26 xl-h-22 items-center justify-between">
+<!-- Brand -->
+<div class="flex items-center justify-between h-22 lg:h-26">
+    <a href="/" class="flex items-center gap-2">
+        <img
+            src="{% static 'images/cultural-lens-logo.png' %}"
+            alt="Cultural Lens"
+            class="h-18 md:h-22 lg:h-26 w-auto shrink-0 object-contain"
+            />
+      <span class="sr-only">Cultural Lens</span>
+    </a>
+
+  </div>
+
+
+<!-- Desktop nav -->
+<nav class="hidden md:flex items-center gap-1" aria-label="Primary">
+<a href="/" class="px-3 py-2 text-2xl rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+<a href="{% url 'about' %}" class="px-3 py-2 text-2xl rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+<a href="/appointments/" class="px-3 py-2 text-2xl rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Appointments</a>
+<!--<a href="/dashboard/" class="px-3 py-2 text-2xl rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Dashboard</a>-->
+<a href="/contact/" class="px-3 py-2 text-2xl rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+</nav>
+
+
+<!-- Actions -->
+<div class="flex items-center gap-2">
+<!-- Theme toggle -->
+<button id="theme-toggle" type="button" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:bg-slate-50 active:scale-95 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800" aria-label="Toggle theme">
+<span class="inline md:hidden">Theme</span>
+<span class="hidden md:inline">Toggle theme</span>
+</button>
+
+
+<!-- Mobile menu button -->
+<button type="button" class="md:hidden rounded-lg border border-slate-200 bg-white p-2 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800" aria-label="Open menu" onclick="document.getElementById('mobile-drawer').classList.toggle('hidden')">
+<!-- Icon -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path d="M3.75 5.75h16.5v1.5H3.75v-1.5Zm0 5.5h16.5v1.5H3.75v-1.5Zm0 5.5h16.5v1.5H3.75v-1.5Z"/></svg>
+</button>
+</div>
+</div>
+</div>
+
+
+<!-- Mobile drawer -->
+<div id="mobile-drawer" class="md:hidden hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+<div class="mx-auto max-w-7xl px-4 py-3">
+<nav class="flex flex-col gap-1" aria-label="Mobile Primary">
+<a href="/" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+<a href="{% url 'about' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">About Us</a>
+<a href="/appointments/" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Appointments</a>
+<a href="/dashboard/" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Dashboard</a>
+<a href="/contact/" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Contact Us</a>
+</nav>
+</div>
+</div>
+</header>
+
+  <!-- Main content -->
+<main id="main" class="flex-1">
+    <div class="w-full px-4 py-8 sm:px-6 lg:px-8">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  
+<!-- Footer -->
+<footer class="mt-auto border-t border-slate-200 bg-white text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+    <div class="w-full px-4 py-6 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+        <!-- Brand -->
+        <a href="/" class="flex items-center gap-3">
+          <img
+            src="{% static 'images/cultural-lens-logo.png' %}"
+            alt="Cultural Lens"
+            class="h-10 w-auto dark:brightness-95"
+            width="160" height="40" />
+          <span class="sr-only">Cultural Lens</span>
+        </a>
+  
+        <!-- Text -->
+        <div class="text-center sm:text-right text-sm">
+          <p>&copy; {% now "Y" %} Cultural Lens. All rights reserved.</p>
+          <p class="italic">Helping static businesses regain competitive momentum.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </div> {# closes .min-h-screen flex flex-col #}
+  
+  <!-- Toast container -->
+  <div id="toast-root" class="pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 flex flex-col items-center"></div>
+
+  
+  {% block scripts %}
+  <script src="{% static 'js/page_design/page_design.js' %}"></script>
+  <script src="{% static 'js/appointments_f_e/user.js' %}"></script>
+  <script src="{% static 'js/contact/contact.js' %}"></script>
+  
+  
+
+  {% if messages %}
+    {% for message in messages %}
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var tags = "{{ message.tags }}";
+          var type =
+            tags.includes('success') ? 'success' :
+            (tags.includes('warning') || tags.includes('error')) ? 'warning' :
+            tags.includes('info') ? 'info' : 'neutral';
+          showToast("{{ message|escapejs }}", type);
+        });
+      </script>
+    {% endfor %}
+  {% endif %}
+{% endblock %}
+  </body>
+  </html>

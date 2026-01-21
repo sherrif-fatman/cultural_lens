@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Services{% endblock %}
+
+{% block content %}
+
+<style>
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+    overflow: hidden;
+    background-color: #111; /* Fallback color */
+    z-index: 10; /* Lower than the sticky header */
+}
+
+.hero-section .container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #222;
+}
+
+.hero-section canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-section .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.hero-section .transition-text {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    text-align: center;
+    font-size: 3vw;
+    color: white;
+    z-index: 2;
+    transform: translateY(-50%);
+}
+</style>
+
+<style>
+    /* Full width and height section */
+    .hero-section {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.animation-container {
+    width: 66.66%; /* 2/3 of the viewport width */
+    height: 100%; /* Full height of the viewport */
+    
+    
+}
+
+.content-container {
+    width: 33.33%; /* 1/3 of the viewport width */
+    background-color: black;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end; /* Right align text */
+    color: white;
+}
+
+.animation-container,
+.animation-container canvas {
+  overscroll-behavior: auto;
+}
+    
+    /* Make sure the text aligns to the right */
+    .overlay-section .text-right {
+        text-align: right;
+    }
+    
+    @media (max-width: 1024px) {
+        .overlay-section {
+            width: 100%; /* Full width for mobile */
+            height: 50%; /* Adjust height for smaller screens */
+            bottom: 0; /* Position it at the bottom */
+        }
+    }
+
+    @media (max-width: 1024px) {
+    .hero-section {
+        display: flex;
+        flex-direction: column; /* Stack the columns vertically */
+        height: auto; /* Adjust height to allow content to expand */
+    }
+    
+    .animation-container,
+    .overlay-section {
+        height: 50vh; /* Make each section take up half of the viewport height */
+        width: 100%; /* Ensure each section takes full width */
+        position: relative; /* Prevent overlay from being absolute in small screens */
+    }
+}
+
+
+</style>
+
+
+<!--version 4-->
+<!-- Hero Section with Corrected Overlay and Animation -->
+<section class="hero-section h-screen relative bg-black">
+    <!-- Left: Animation Area -->
+    <div class="animation-container bg-black w-full lg:w-2/3 lg:h-full relative z-20 h-1/2">
+      <canvas id="world" class="w-full h-full"></canvas>
+    
+      <div class="transition-text
+                  absolute inset-x-0 top-1/2 transform -translate-y-1/2 z-20 text-center">
+        <span class="transition-text-inner
+                     inline-block whitespace-nowrap
+                     text-xl       <!-- base mobile size -->
+                     sm:text-2xl   <!-- from 640px up -->
+                     md:text-4xl   <!-- from 768px up -->
+                     lg:text-6xl   <!-- from 1024px up -->
+                     xl:text-7xl   <!-- from 1280px up -->
+                     font-bold">
+          Development By MatDom.
+        </span>
+      </div>
+    </div>
+
+    <!-- Right: Text Overlay -->
+    <div class="overlay-section w-full lg:w-1/3 lg:h-full h-1/2 bg-black bg-opacity-50 z-30 flex items-center justify-center relative lg:absolute lg:right-0 transform md:translate-y-12 lg:translate-y-0">
+        <div class="flex flex-col space-y-2 text-white text-right p-4 sm:p-6 lg:p-8">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mt-6 text-center lg:text-right" style="margin-bottom: 5vw;">Our<br/>Services</h1>
+            <div class="flex flex-col items-center lg:items-end w-full text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl" style="margin-bottom: 8vw;">
+                <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">Web Applications</p>
+                <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">Software Design</p>
+                <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">Full Stack</p>
+                <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">Hosting</p>
+                <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">Email Marketing</p>
+                <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">CPC Marketing</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Web Application (text→image) -->
+<section class="bg-black text-white py-4">
+    <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <!-- Text first: mobile order-2, desktop order-1 -->
+      <div class="text-left lg:text-left space-y-6 pl-4 pr-4 lg:pl-8 order-2 lg:order-1">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold">
+          Our services: What does it all mean?
+        </h1>
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          <strong>Web Application:</strong> A web application is an online program that you interact with through a web browser, but it offers more functionality than a traditional website. While a traditional website mainly displays information using HTML, like an online brochure, a web application is designed for user interaction. You can fill out forms, manage accounts, send messages, or even shop—all in real-time.
+        </p>
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          One key difference is that traditional websites are static, meaning the content doesn't change based on user input. In contrast, web applications are dynamic and respond to what you do. For example, when you log in to a web application like Gmail, it customizes the experience based on your account.
+        </p>
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          Another advantage of web applications is flexibility. They can be accessed from any device with internet access and provide more complex functions, like processing data or performing transactions. Unlike traditional websites, web applications offer a seamless, interactive experience.
+        </p>
+      </div>
+      <!-- Image second: mobile order-1, desktop order-2 -->
+      <div class="flex justify-center lg:justify-end order-1 lg:order-2">
+        <img src="{% static 'images/web-application.png' %}" alt="Web Applications" class="w-full object-cover rounded-lg">
+      </div>
+    </div>
+  </section>
+  
+  <!-- Software Development (image→text) -->
+  <section class="bg-black text-white py-4">
+    <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div class="flex justify-center lg:justify-start">
+        <img src="{% static 'images/software-development.png' %}" alt="Software Development" class="w-full object-cover rounded-lg">
+      </div>
+      <div class="text-left lg:text-left space-y-6 pl-4 pr-4 lg:pl-8">
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          <strong>Software Development:</strong> Software development is the process of designing, creating, and maintaining programs or applications that allow computers or devices to perform specific tasks. It involves writing code to build everything from mobile apps to websites and even systems that run businesses or manage data. Developers start by understanding what the software needs to do, then they write and test code to make sure it works correctly. Software development can involve fixing bugs, adding new features, and ensuring the software runs smoothly. Ultimately, it's about creating tools that solve problems and make life or work more efficient.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Full Stack Development (text→image) -->
+  <section class="bg-black text-white py-4">
+    <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div class="text-left lg:text-left space-y-6 pl-4 pr-4 lg:pl-8 order-2 lg:order-1">
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          <strong>Full Stack Development:</strong> Full Stack Development refers to building both the front-end and back-end of a website or web application. The front-end is the part users see and interact with, like buttons, forms, and layouts, while the back-end manages the server, database, and how data flows.
+        </p>
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          A full stack developer works on both sides, ensuring that everything from the user interface to the data processing behind the scenes works together seamlessly. They handle the complete development process, from creating the design to writing code for servers, databases, and browsers, giving them a wide range of expertise to build fully functional applications.
+        </p>
+      </div>
+      <div class="flex justify-center lg:justify-end order-1 lg:order-2">
+        <img src="{% static 'images/full-stack-develop.png' %}" alt="Full Stack Development" class="w-full object-cover rounded-lg">
+      </div>
+    </div>
+  </section>
+  
+  <!-- Hosting (image→text) -->
+  <section class="bg-black text-white py-4">
+    <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div class="flex justify-center lg:justify-start">
+        <img src="{% static 'images/hosting.png' %}" alt="Hosting" class="w-full object-cover rounded-lg">
+      </div>
+      <div class="text-left lg:text-left space-y-6 pl-4 lg:pl-8">
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          <strong>Hosting:</strong> Hosting is the service that allows websites or web applications to be accessible on the internet. When you visit a website, all the files, images, and data that make up the site are stored on a server. Hosting providers rent out these servers and manage the infrastructure so your website can be accessed by users 24/7.
+        </p>
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          Hosting ensures your site stays online, handles traffic, and loads quickly for visitors. It also includes features like backups, security, and scalability to support growing websites. Without hosting, your website wouldn't have a place to live on the internet for users to visit.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Email Marketing (text→image) -->
+  <section class="bg-black text-white py-4">
+    <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div class="text-left lg:text-left space-y-6 pl-4 pr-4 lg:pl-8 order-2 lg:order-1">
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          <strong>Email Marketing:</strong> Email marketing is a strategy where businesses send promotional messages, newsletters, or updates to a list of subscribers via email. The goal is to engage with potential or existing customers, provide useful content, and promote products or services.
+        </p>
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          It's a cost-effective way to reach a targeted audience directly in their inbox. Email marketing allows businesses to build relationships, drive sales, and share news or special offers. Companies can personalize messages based on user behavior, making the emails more relevant and engaging. Overall, it's a powerful tool for businesses to stay connected with their audience and grow their brand.
+        </p>
+      </div>
+      <div class="flex justify-center lg:justify-end order-1 lg:order-2">
+        <img src="{% static 'images/email-marketing.png' %}" alt="Email Marketing" class="w-full object-cover rounded-lg">
+      </div>
+    </div>
+  </section>
+  
+  <!-- CPC Marketing (image→text) -->
+  <section class="bg-black text-white py-4">
+    <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div class="flex justify-center lg:justify-start">
+        <img src="{% static 'images/google-ads.png' %}" alt="CPC Marketing" class="w-2/3 object-cover rounded-lg">
+      </div>
+      <div class="text-left lg:text-left space-y-6 pl-4 pr-4 lg:pl-8">
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          <strong>CPC Marketing:</strong> CPC (Cost-Per-Click) marketing is a type of online advertising where businesses pay for each click their ad receives. It's commonly used in platforms like Google Ads or social media. When someone searches for something relevant to a business, an ad may appear, and if the user clicks on it, the business is charged a fee.
+        </p>
+        <p class="text-xl sm:text-2xl lg:text-3xl">
+          CPC marketing helps drive targeted traffic to a website or product by reaching people actively searching for related services. It's a cost-effective way to advertise because businesses only pay when someone clicks the ad, making it a measurable and controlled investment in online marketing.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+
+
+<script>
+    // Array of logo image URLs
+    const logos = [
+        "{% static 'images/mysql.png' %}",
+        "{% static 'images/django.png' %}",
+        "{% static 'images/cplusplus.png' %}",
+        "{% static 'images/php.png' %}",
+        "{% static 'images/postgres.png' %}",
+        "{% static 'images/redis.png' %}",
+        "{% static 'images/shopify.png' %}",
+        "{% static 'images/googleshopping.png' %}",
+        "{% static 'images/node.png' %}",
+        "{% static 'images/opencart.png' %}",
+        "{% static 'images/laravel.png' %}"
+    ];
+</script>
+
+<script src="{% static 'js/animations.js' %}"></script>
+
+
+{% endblock %}
+
+

@@ -1,0 +1,12 @@
+{
+    "name": "appointments-app",
+    "private": true,
+    "scripts": {
+      "build:css": "tailwindcss -i ./assets/css/input.css -o ./static/css/tailwind.css --minify"
+    },
+    "devDependencies": {
+      "autoprefixer": "^10.4.20",
+      "postcss": "^8.4.47",
+      "tailwindcss": "^3.4.10"
+    }
+  }

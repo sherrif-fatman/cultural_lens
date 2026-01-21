@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact — Cultural Lens{% endblock %}
+
+{% block content %}
+<div class="mx-auto w-full max-w-screen-lg lg:max-w-screen-xl xl:max-w-screen-2xl">
+
+  <!-- Header -->
+  <header class="py-10">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Contact us</h1>
+    <p class="mt-3 text-slate-600 dark:text-slate-300 max-w-2xl">
+      We’d love to learn about your context. Send a message and we’ll get back within one business day.
+    </p>
+  </header>
+
+  <!-- Grid -->
+  <section class="grid gap-10 lg:grid-cols-3">
+    <!-- Form -->
+    <div class="lg:col-span-2">
+      <form id="contactForm" class="rounded-2xl border border-slate-200 bg-white p-6 shadow dark:border-slate-800 dark:bg-slate-900">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="c_name" class="block text-sm font-medium">Name *</label>
+            <input id="c_name" name="name" required class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950" />
+          </div>
+          <div>
+            <label for="c_email" class="block text-sm font-medium">Email *</label>
+            <input id="c_email" type="email" name="email" required class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950" />
+          </div>
+          <div>
+            <label for="c_company" class="block text-sm font-medium">Company</label>
+            <input id="c_company" name="company" class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950" />
+          </div>
+          <div>
+            <label for="c_phone" class="block text-sm font-medium">Phone</label>
+            <input id="c_phone" name="phone" class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="c_subject" class="block text-sm font-medium">Subject</label>
+            <select id="c_subject" class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950">
+              <option value="general">General enquiry</option>
+              <option value="discovery">Discovery call follow-up</option>
+              <option value="partnership">Partnership</option>
+              <option value="careers">Careers</option>
+              <option value="other">Other</option>
+              </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="c_message" class="block text-sm font-medium">Message *</label>
+            <textarea id="c_message" rows="6" required class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950" placeholder="How can we help?"></textarea>
+          </div>
+        </div>
+
+        <!-- Consent + Honeypot -->
+        <div class="mt-4 flex items-start gap-3">
+          <input id="c_consent" type="checkbox" class="mt-1 rounded border-slate-300 dark:border-slate-700">
+          <label for="c_consent" class="text-sm text-slate-600 dark:text-slate-300">
+            I consent to Cultural Lens storing my details to respond to this enquiry.
+          </label>
+        </div>
+        <div class="hidden">
+          <label>Leave this field empty</label>
+          <input id="c_website" autocomplete="off">
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <button id="c_submit" type="submit" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-3 text-white hover:opacity-90">
+            Send message
+          </button>
+          <button type="reset" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 dark:border-slate-700 dark:bg-slate-900">
+            Clear
+          </button>
+        </div>
+
+        <p class="mt-4 text-xs text-slate-500">
+          We won’t share your information with third parties. You can ask us to delete it at any time.
+        </p>
+      </form>
+    </div>
+
+    <!-- Sidebar info -->
+    <aside>
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-lg font-semibold">Other ways to reach us</h2>
+    <div class="mt-4 space-y-3 text-sm text-slate-700 dark:text-slate-300">
+      <p><span class="font-medium">Email:</span> kirsty@cultural-lens.co.uk</p>
+      <p><span class="font-medium">Phone:</span> +44 7961 052418</p>
+      <p><span class="font-medium">Hours:</span> Mon–Fri, 9:00–17:00 (UK)</p>
+    </div>
+
+    <!-- Image -->
+    <div class="mt-6 relative aspect-[4/3] rounded-xl overflow-hidden">
+      <img 
+        src="/static/images/cultural-lens-hero.447b8e58a85b.jpg" 
+        alt="Cultural Lens office" 
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+    </div>
+  </div>
+</aside>
+  </section>
+</div>
+{% endblock %}

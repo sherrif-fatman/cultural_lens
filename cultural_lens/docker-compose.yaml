@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+    - /run/cultural_lens:/run/cultural_lens
+    command: ["/bin/sh","-lc","python manage.py migrate && python manage.py collectstatic --noinput && exec gunicorn --bind 0.0.0.0:8000 -w 3 --timeout 60 --access-logfile - --error-logfile - --log-level info config.wsgi:application"]
+    
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","python","-c","import socket; s=socket.socket(socket.AF_UNIX); s.connect('/run/cultural_lens/gunicorn.sock'); s.close(); print('ok')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

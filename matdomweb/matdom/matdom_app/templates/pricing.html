@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- Desktop Section -->
+<section class="relative w-full h-screen">
+    <!-- Background Image (Desktop) -->
+    <img src="{% static 'images/matdom-image.png' %}" alt="MatDom Web Design Ltd" class="absolute inset-0 w-full h-full object-cover">
+    
+    <!-- Transparent Overlay Container -->
+    <div class="absolute inset-0 flex items-center justify-center">
+        <div class="container grid grid-cols-1 lg:grid-cols-2 h-full text-white p-8 justify-right">
+            <!-- Left column (empty for smaller screens) -->
+            <div></div>
+
+            <!-- Right column (content) -->
+            <div class="flex flex-col justify-center space-y-4 bg-black bg-opacity-50 text-right rounded-lg p-4 sm:p-6 lg:p-8 w-full lg:w-auto lg:absolute lg:right-36 lg:top-1/8">
+                <div class="mr-0 lg:mr-4">
+                    <h1 class="text-5xl sm:text-6xl lg:text-8xl font-bold mt-6 text-center lg:text-right" style="margin-bottom: 5vw;">PRICING</h1>
+                    
+                    <!-- Centralized White Boxes -->
+                    <div class="flex flex-col items-center lg:items-end space-y-4 w-full text-3xl sm:text-4xl lg:text-6xl" style="margin-bottom: 8vw;">
+                        <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">Simple Application</p>
+                        <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">eCommerce Application</p>
+                        <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">Custom Application</p>
+                        <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">Software Engineering</p>
+                        <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">Email Marketing</p>
+                        <p class="block text-white font-bold py-2 px-6 rounded-full w-full text-center lg:text-right fade-in-up">CPC marketing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-black py-16">
+    <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 rounded-lg px-4 lg:px-8">
+        <!-- Row 1 -->
+        <div class="p-8 border-4 border-white text-left text-white rounded-lg">
+            <h2 class="text-3xl font-bold mb-4">Simple Web Application</h2> 
+            <p class="text-xl sm:text-2xl lg:text-3xl">
+                We design fast, responsive, and fully customized web applications tailored to your business needs.
+                Using the powerful Django framework and Tailwind CSS, we ensure your online presence shines with
+                modern, clean, and efficient design.
+            </p>
+            <p class="text-xl sm:text-2xl lg:text-3xl mt-4">
+                Our simple web applications typically include 5 pages, complete with a fully functional contact form 
+                that sends inquiries directly to your inbox. From concept to deployment, we handle every step of the 
+                process, bringing your vision to life. Pricing range from £1500 - £2500 (ex VAT).
+            </p>
+        </div>
+        <div class="p-8 border-4 border-white text-left text-white rounded-lg">
+            <h2 class="text-3xl font-bold mb-4">eCommerce Application</h2> 
+            <p class="text-xl sm:text-2xl lg:text-3xl">
+                <p class="text-xl sm:text-2xl lg:text-3xl">We specialize in building powerful eCommerce websites using leading platforms
+                    like Shopify, OpenCart, and Laravel. These robust frameworks provide a ready-made foundation, allowing us to focus
+                     on customizing your design, adding interactive features, and integrating essential services like your
+                      fulfillment house. This approach ensures a faster, more cost-effective solution without sacrificing
+                       quality. Our full-stack development expertise ensures your eCommerce store is both functional and
+                        seamless. Pricing from £2500 (ex VAT) depending on your requirements.</p>
+            </p>
+        </div>
+        <!-- Row 2 -->
+        <div class="p-8 border-4 border-white text-left text-white rounded-lg">
+            <h2 class="text-3xl font-bold mb-4">Custom eCommerce Application</h2> 
+            <p class="text-xl sm:text-2xl lg:text-3xl">If you have specific requirements such as advanced animations or unique
+                user interactions that aren't typically supported by standard "out-of-the-box" solutions, we offer fully customized eCommerce
+                 development using Django or Node.js. We build tailored platforms specifically designed to meet your exact needs.
+                  This is a full-stack, ground-up development process, crafted precisely to your specifications.
+                   Freed from the constraints of pre-packaged solutions, you can have virtually any feature you
+                    desire (within reason!). Pricing starts at £12,000 (ex VAT).</p>
+        </div>
+        <div class="p-8 border-4 border-white text-left text-white rounded-lg">
+            <h2 class="text-3xl font-bold mb-4">Software Engineering</h2> 
+            <p class="text-xl sm:text-2xl lg:text-3xl">Already have a website? Whether you're looking to redevelop it or
+                add custom functionality to better serve your business, we can help. We'll work closely with you to understand
+                 your needs and engineer a software solution that enhances or optimizes your existing web architecture.
+                  From automating follow-up emails for time-sensitive products to streamlining reorders directly through
+                   your checkout, we tailor solutions to fit your specific goals. <a href="{% url 'contact' %}" class="link-underline-animation">Get in touch</a> with a description of
+                    your requirements, and we'll provide a custom quote. We specialize in developing online solutions that drive efficiency and growth.</p>
+            </p>
+            <p class="text-xl sm:text-2xl lg:text-3xl mt-4">
+                From automating follow-up emails for time-sensitive products to streamlining reorders directly through your checkout, 
+                we tailor solutions to fit your specific goals. 
+                <a href="{% url 'contact' %}" class="link-underline-animation">Get in touch</a> with a description of your requirements, and we'll provide a custom quote.
+            </p>
+        </div>
+        <!-- Row 3 -->
+        <div class="p-8 border-4 border-white text-left text-white rounded-lg">
+            <h2 class="text-3xl font-bold mb-4">Management</h2>
+            <p class="text-xl sm:text-2xl lg:text-3xl">Looking for someone to take care of your website after it's built? We offer
+                comprehensive web application management services to ensure your site stays updated, secure, and running smoothly. From regular software
+                 updates and performance monitoring to protecting your site from security threats, we handle all the technical details so you don't have to.
+               Our management services act as your in-house IT department, providing peace of mind with ongoing maintenance and support. Whether it's troubleshooting, 
+               adding new features, or optimizing performance, we ensure your web application remains efficient and reliable. 
+               With low-cost management fees starting from just £250 (ex VAT), you can focus on growing your business while 
+               we handle the technical side of things.</p>
+        </div>
+        <div class="p-8 border-4 border-white text-left text-white rounded-lg"> 
+            <h2 class="text-3xl font-bold mb-4">CPC & Email Marketing</h2> 
+            <p class="text-xl sm:text-2xl lg:text-3xl">CPC (Cost-Per-Click) marketing can be tricky, and many companies abandon
+                it when it doesn't deliver the expected results. That's why having a clear, well-thought-out strategy is crucial. We specialize in creating targeted CPC campaigns that align with your goals and deliver real results. If we 
+               believe a campaign won't work, we'll be upfront about it. With over 12 years of experience in CPC marketing, we've seen it all. We know what works and what doesn't, 
+               and our campaigns are designed to bring qualified traffic to your website, helping you generate sales at the lowest possible cost. Contact us today to discuss your requirements.</p>
+               <div><br /></div>
+           <h2 class="text-3xl font-bold mb-4">Email Marketing</h2> 
+           <p class="text-xl sm:text-2xl lg:text-3xl">Do you have a list of customers you currently do business with? We can help you create custom, branded email campaigns to promote new 
+               products and keep your customers engaged. Our email marketing services are designed to maximize reach and impact, helping you deliver targeted messages straight to your audience. With mailing costs as low as 46p per thousand
+                emails, it's a highly cost-effective way to drive sales and stay top of mind with your customers. <a href="{% url 'contact' %}" class="link-underline-animation">Contact us today</a> to discuss your needs, and we'll provide you with a competitive quote.</p>
+        </div>
+    </div>
+</section>
+
+
+
+{% endblock %}
+
+
+

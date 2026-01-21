@@ -1,0 +1,25 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thank You for Your Query</title>
+</head>
+<body>
+    <div style="text-align: center;">
+        <!-- Add your logo here -->
+        <img src="{% static 'images/matdom-email.png' %}" alt="MatDom Web Design" style="max-width: 800px; margin-bottom: 20px;">
+    </div>
+
+    <p>Dear {{ name }},</p>
+
+    <p>Thank you for your query. We will contact you within 24 hours to discuss your requirements. Here is a copy of your message:</p>
+
+    <blockquote>
+        <p>{{ message }}</p>
+    </blockquote>
+
+    <p>Kind regards,</p>
+    <p><strong>MatDom Web Design</strong></p>
+</body>
+</html>

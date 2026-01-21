@@ -1,0 +1,232 @@
+<!-- this is version 2 -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {{ form.media }}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MatDom Web Design. Full Stack Web Development{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@latest/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.17.1/matter.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <style>
+        /* Base size for the logo */
+        .logo-custom {
+            max-width: 300px; /* Default size */
+        }
+    
+        @media (min-width: 1800px) {
+        .move-right {
+            margin-left: 60%;
+            margin-right: -80%; /* Move the container to the right for screens larger than 2000px */
+            margin-bottom: 10vw;
+        }
+    }
+
+        @media (min-width: 350px) and (max-width: 450px) {
+        .move-up {
+            margin-top: 0vw;
+            margin-bottom: 83vw;
+        }     
+    }
+
+    @media (min-width: 451px) and (max-width: 1024px) {
+        .move-up {
+        margin-top: 0vw;
+        margin-bottom: 43vw;
+            }
+        }
+
+    @media only screen and (min-width: 300px) and (max-width: 371px) {
+    .responsive-text {
+      font-size: 0.875rem; /* Adjust the size as needed */
+    }
+  }
+
+  
+    </style>
+
+<style>
+    .link-underline-animation {
+        position: relative;
+        display: inline-block; /* Ensure link respects pseudo-element position */
+        color: inherit;
+        text-decoration: none; /* Remove default underline */
+    }
+
+    .link-underline-animation::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: currentColor;
+        transition: width 0.3s ease;
+    }
+
+    .link-underline-animation:hover::before {
+        width: 100%;
+    }
+
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+    .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+</style>
+
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-992666316">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-992666316');
+</script>
+
+</head>
+<body class="bg-black-900 text-white-900">
+    <header class="bg-black p-4 text-white md:p-8 lg:p-12 text-xl sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+        <!-- Logo -->
+        <div class="flex justify-start items-center w-auto">
+            <a href="https://www.matdomweb.co.uk">
+            <img src="{% static 'images/matdom-logo.png' %}" alt="Matdom Logo" class="logo-custom w-48 md:w-64 lg:w-80 xl:w-96">
+        </a>
+        </div>
+
+            <!-- Navigation Links -->
+            <nav>
+                <ul class="hidden md:flex space-x-6">
+                    <li><a href="https://www.matdomweb.co.uk" class="hover:text-white-500 link-underline-animation">Home</a></li>
+                    <li><a href="{% url 'services' %}" class="hover:text-white-500 link-underline-animation">Services</a></li>
+                    <li><a href="{% url 'pricing' %}" class="hover:text-white-500 link-underline-animation">Pricing</a></li>
+                    <li><a href="{% url 'contact' %}" class="hover:text-white-500 link-underline-animation">Contact</a></li>
+                    <li><a href="{% url 'portfolio' %}" class="hover:text-white-500 link-underline-animation">Portfolio</a></li>
+                </ul>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4">
+            <ul class="space-y-4">
+                <li><a href="{% url 'home' %}" class="hover:text-white-500">Home</a></li>
+                <li><a href="{% url 'services' %}" class="hover:text-white-500">Services</a></li>
+                <li><a href="{% url 'pricing' %}" class="hover:text-white-500">Pricing</a></li>
+                <li><a href="{% url 'contact' %}" class="hover:text-white-500">Contact</a></li>
+                <li><a href="{% url 'portfolio' %}" class="hover:text-white-500">Portfolio</a></li>
+            </ul>
+        </div>
+    </header>
+
+
+    <main class="min-h-screen bg-black text-white">
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+
+    <footer class="bg-black text-white p-6">
+        <div class="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <!-- Row 1: Split into columns -->
+            <div class="col-span-1 row-span-1">
+                <img src="{% static 'images/matdom-logo.png' %}" alt="MatDom Logo" class="w-48 mx-auto lg:mx-0">
+            </div>
+            <div class="col-span-1 row-span-1 hidden lg:block">
+                <!-- Empty column for larger screens -->
+            </div>
+            <div class="col-span-1 row-span-1 hidden lg:block">
+                <!-- Empty column for larger screens -->
+            </div>
+            <div class="col-span-1 row-span-1 hidden lg:block">
+                <!-- Empty column for larger screens -->
+            </div>
+            <div class="col-span-1 row-span-1">
+                <h2 class="text-xl font-bold mb-4 text-center lg:text-left">Registered Address</h2>
+                <p class="text-center lg:text-left">MatDom Web Design Ltd</p>
+                <p class="text-center lg:text-left">5 Hawthorn Gardens, Whitley Bay</p>
+                <p class="text-center lg:text-left">North Tyneside, NE26 3PQ</p>
+                <p class="text-center lg:text-left">Telephone: 07812 339367 (Mat)</p>
+                <p class="text-center lg:text-left">Telephone: 07917 767723 (Dom)</p>
+            </div>
+    
+            <!-- Row 2: Policies and services split into columns -->
+            <div class="col-span-1 row-span-1">
+                <h2 class="text-xl font-bold mb-4 text-center lg:text-left">Policies</h2>
+                <ul class="space-y-2 text-center lg:text-left">
+                    <li><a href="{% url 'terms' %}" class="hover:text-gray-500 link-underline-animation">Terms & Conditions</a></li>
+                    <li><a href="{% url 'contact' %}" class="hover:text-gray-500 link-underline-animation">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-span-1 row-span-1">
+                <h2 class="text-xl font-bold mb-4 text-center lg:text-left">Services</h2>
+                <ul class="space-y-2 text-center lg:text-left">
+                    <li>Web Applications</li>
+                    <li>Software Development</li>
+                    <li>Full Stack Development</li>
+                    <li>Hosting</li>
+                    <li>Email Marketing</li>
+                    <li>CPC Marketing</li>
+                </ul>
+            </div>
+            <div class="col-span-1 row-span-1">
+                <h2 class="text-xl font-bold mb-4 text-center lg:text-left">Registrations</h2>
+                <p class="text-center lg:text-left">Company No: 05160768</p>
+                <p class="text-center lg:text-left">VAT Reg: 972773478</p>
+            </div>
+            <div class="col-span-1 row-span-1">
+                <h2 class="text-xl font-bold mb-4 text-center lg:text-left">Follow Us</h2>
+                <div class="flex justify-center lg:justify-start space-x-4">
+                    <i class="fab fa-facebook fa-3x"></i>
+                    <i class="fab fa-instagram fa-3x"></i>
+                </div>
+            </div>
+            <div class="col-span-1 row-span-1">
+                <h2 class="text-xl font-bold mb-4 text-center lg:text-left">Support</h2>
+                <p class="text-center lg:text-left">
+                    <a href="{% url 'contact' %}" class="link-underline-animation">Contact us</a>
+                </p>
+            </div>
+        </div>
+    
+        <!-- Row 3: Full-width copyright information outside the grid -->
+        <div class="w-full text-center mt-6">
+            <p class="text-sm text-white">&copy; {% now "Y" %} MatDom Web Design. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    
+    
+    
+    <script src="{% static 'js/transition.js' %}"></script>
+    <script src="{% static 'js/mobilenav.js' %}"></script>
+    <script src="{% static 'js/contact.js' %}"></script>
+    
+</body>
+</html>

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Book an Appointment — Cultural Lens{% endblock %}
+
+{% block content %}
+<div class="mx-auto w-full max-w-screen-sm lg:max-w-screen-md">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold tracking-tight">Book an appointment</h1>
+    <p class="mt-2 text-slate-600 dark:text-slate-300">
+      Tell us a little about your situation and choose a time that works. We’ll confirm by email.
+    </p>
+  </header>
+
+  <form id="bookingForm" class="rounded-2xl border border-slate-200 bg-white p-6 shadow dark:border-slate-800 dark:bg-slate-900">
+    <!-- Contact -->
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="sm:col-span-1">
+        <label for="name" class="block text-sm font-medium">Name *</label>
+        <input id="name" name="name" required class="mt-1 w-full rounded-xl border px-3 py-2 outline-none ring-0 focus:border-indigo-400 dark:border-slate-700 dark:bg-slate-950" />
+      </div>
+      <div class="sm:col-span-1">
+        <label for="email" class="block text-sm font-medium">Email *</label>
+        <input id="email" type="email" name="email" required class="mt-1 w-full rounded-xl border px-3 py-2 outline-none ring-0 focus:border-indigo-400 dark:border-slate-700 dark:bg-slate-950" />
+      </div>
+      <div class="sm:col-span-1">
+        <label for="phone" class="block text-sm font-medium">Phone</label>
+        <input id="phone" name="phone" class="mt-1 w-full rounded-xl border px-3 py-2 outline-none ring-0 focus:border-indigo-400 dark:border-slate-700 dark:bg-slate-950" />
+      </div>
+      <div class="sm:col-span-1">
+        <label for="duration" class="block text-sm font-medium">Duration</label>
+        <select id="duration" class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950">
+          <option value="30">30 minutes</option>
+          <!-- <option value="45">45 minutes</option>
+          <option value="60" selected>60 minutes</option> -->
+        </select>
+      </div>
+    </div>
+
+ <!-- Time -->
+<div class="mt-6 grid gap-4 sm:grid-cols-2">
+
+  <!-- Start date + time -->
+  <div>
+    <label for="start_date" class="block text-sm font-medium">Date *</label>
+    <input id="start_date" type="date"
+           class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950"
+           required aria-describedby="tzHint">
+    <p id="tzHint" class="mt-1 text-xs text-slate-500">Please select a date. Appointments are Mon - Fri.</p>
+
+    <label for="start_time" class="mt-4 block text-sm font-medium">Time (09:00–17:00) *</label>
+    <select id="start_time"
+            class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950"
+            required>
+      <!-- options injected by JS -->
+    </select>
+  </div>
+
+  <!-- End (auto) -->
+  <div>
+    <label for="end" class="block text-sm font-medium">End (auto)</label>
+    <input id="end" type="datetime-local"
+           class="mt-1 w-full rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950"
+           readonly>
+    <p class="mt-1 text-xs text-slate-500">Your meeting will last until</p>
+  </div>
+</div>
+ 
+ 
+
+    <!-- Notes -->
+    <div class="mt-6">
+      <label for="notes" class="block text-sm font-medium">Notes</label>
+      <textarea id="notes" rows="4" required class="mt-1 w-full rounded-2xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-950" placeholder="Tell us what you’d like to cover"></textarea>
+    </div>
+
+    <!-- Honeypot (spam trap) -->
+    <div class="hidden">
+      <label>Leave this field empty</label>
+      <input id="website" autocomplete="off">
+    </div>
+
+    <!-- Actions -->
+    <div class="mt-6 flex flex-col sm:flex-row gap-3">
+      <button id="submitBtn" type="submit" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-3 text-white hover:opacity-90">
+        Request appointment
+      </button>
+      <button id="resetBtn" type="reset" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 dark:border-slate-700 dark:bg-slate-900">
+        Clear
+      </button>
+    </div>
+
+    <p class="mt-4 text-xs text-slate-500">
+      By requesting an appointment you agree to be contacted about scheduling and preparation.
+    </p>
+    <div id="bookingNotice" class="hidden mt-4 rounded-xl border border-green-300 bg-green-50 px-4 py-3 text-green-800 dark:border-green-900/50 dark:bg-green-900/20 dark:text-green-200"></div>
+  </form>
+</div>
+{% endblock %}
+
+<!-- {% block scripts %}
+  <script src="{% static 'js/appointments_f_e/user.js' %}"></script>
+{% endblock %} -->
